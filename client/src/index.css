@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 40 35% 92%; /* #F4F0E8 - warm sand */
+  --foreground: 20 45% 25%; /* #5D4037 - rich rust brown */
+  --muted: 35 25% 88%; /* #ECE7DC - light sand */
+  --muted-foreground: 20 40% 35%; /* #6B4F37 - darker muted ochre for better contrast */
+  --popover: 40 35% 95%; /* #F7F4ED - very light sand */
+  --popover-foreground: 20 45% 25%; /* #5D4037 */
+  --card: 40 40% 96%; /* #F9F6F0 - cream sand */
+  --card-foreground: 20 45% 25%; /* #5D4037 */
+  --border: 35 25% 80%; /* #D4C4A8 - soft ochre border */
+  --input: 40 40% 96%; /* #F9F6F0 */
+  --primary: 15 75% 35%; /* #8B2C1B - deep rust red */
+  --primary-foreground: 40 35% 92%; /* #F4F0E8 */
+  --secondary: 45 85% 45%; /* #D4AF37 - antique gold from logo */
+  --secondary-foreground: 10 60% 15%; /* #2F1B11 - much darker for better contrast on gold */
+  --accent: 30 60% 40%; /* #A0795C - warm ochre */
+  --accent-foreground: 40 35% 92%; /* #F4F0E8 */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 40 35% 92%;
+  --ring: 15 75% 35%; /* #8B2C1B */
+  --radius: 0.25rem;
+}
+
+.dark {
+  --background: 60 30 21; /* #3C1E15 */
+  --foreground: 245 245 220; /* #F5F5DC */
+  --muted: 74 45 33; /* #4A2D21 */
+  --muted-foreground: 139 134 128; /* #8B8680 */
+  --popover: 60 30 21; /* #3C1E15 */
+  --popover-foreground: 245 245 220; /* #F5F5DC */
+  --card: 60 30 21; /* #3C1E15 */
+  --card-foreground: 245 245 220; /* #F5F5DC */
+  --border: 212 175 55; /* #D4AF37 */
+  --input: 74 45 33; /* #4A2D21 */
+  --primary: 212 175 55; /* #D4AF37 */
+  --primary-foreground: 139 21 56; /* #8B1538 */
+  --secondary: 139 21 56; /* #8B1538 */
+  --secondary-foreground: 245 245 220; /* #F5F5DC */
+  --accent: 74 45 33; /* #4A2D21 */
+  --accent-foreground: 245 245 220; /* #F5F5DC */
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 245 245 220; /* #F5F5DC */
+  --ring: 212 175 55; /* #D4AF37 */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  /* Custom elegant styling */
+  .heritage-border {
+    border: 2px solid hsl(var(--secondary));
+    position: relative;
+  }
+
+  .heritage-border::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border: 1px solid hsl(var(--secondary) / 0.3);
+    pointer-events: none;
+  }
+
+  .heritage-shadow {
+    box-shadow: 0 10px 40px hsla(var(--secondary), 0.2);
+  }
+
+  .ornate-divider {
+    background: linear-gradient(to right, transparent, hsl(var(--secondary)), transparent);
+    height: 1px;
+    margin: 2rem 0;
+  }
+
+  /* Typography */
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;500;600&display=swap');
+  
+  body {
+    font-family: 'Crimson Text', 'Georgia', serif;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+  }
+
+  .font-serif {
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    font-weight: 500;
+  }
+
+  .font-historic {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Heritage button styles with 1914 aged look */
+  .btn-heritage {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 px-8 py-3 font-medium text-base transition-all duration-200 tracking-wide;
+    position: relative;
+    border: 2px solid hsl(var(--secondary));
+    border-radius: 2px;
+    box-shadow: 
+      0 2px 8px hsla(var(--secondary), 0.3),
+      inset 0 1px 0 hsla(var(--secondary-foreground), 0.2);
+  }
+
+  .btn-heritage:before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 1px solid hsla(var(--primary), 0.4);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+
+  .btn-heritage-outline {
+    @apply border border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-3 font-medium text-base transition-all duration-200 tracking-wide;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 font-medium text-base transition-all duration-200;
+  }
+
+  /* Elegant textures */
+  .elegant-texture {
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--secondary) / 0.1) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  /* Vintage photo effects */
+  .vintage-frame {
+    border: 8px solid hsl(var(--card));
+    box-shadow: 
+      inset 0 0 0 2px hsl(var(--secondary)),
+      0 0 20px hsla(var(--background), 0.8);
+  }
+
+  /* Aged 1914 Heritage Cards */
+  .heritage-card {
+    position: relative;
+    border-radius: 6px;
+    border: 2px solid hsl(var(--border));
+    box-shadow: 
+      0 8px 24px hsla(var(--secondary), 0.15),
+      inset 0 1px 0 hsla(var(--secondary-foreground), 0.1);
+  }
+
+  .heritage-card:before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border: 1px solid hsla(var(--primary), 0.3);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* Aged paper texture for backgrounds */
+  .aged-texture {
+    background: radial-gradient(circle at 2px 2px, hsla(var(--secondary), 0.08) 1px, transparent 0);
+    background-size: 30px 30px;
+    position: relative;
+  }
+
+  .aged-texture:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+      transparent 0%,
+      hsla(var(--secondary), 0.03) 25%,
+      transparent 50%,
+      hsla(var(--secondary), 0.03) 75%,
+      transparent 100%);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* Historic section styling */
+  .historic-section {
+    border-radius: 8px;
+    background: linear-gradient(to bottom,
+      hsl(var(--background)) 0%,
+      hsl(var(--background) / 0.98) 100%);
+    box-shadow: 
+      0 4px 16px hsla(var(--secondary), 0.1),
+      inset 0 1px 0 hsla(var(--secondary-foreground), 0.05);
+  }
+}
